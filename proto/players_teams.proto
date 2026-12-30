@@ -1,0 +1,11 @@
+syntax = "proto3";
+package sport.players_teams.v1;
+
+service PlayersTeamsQuery {
+  rpc GetPlayer (GetPlayerRequest) returns (PlayerReply);
+  rpc GetTeam (GetTeamRequest) returns (TeamReply);
+}
+message GetPlayerRequest { string id = 1; }
+message GetTeamRequest { string id = 1; }
+message PlayerReply { string id = 1; string name = 2; string position = 3; string team_id = 4; }
+message TeamReply { string id = 1; string name = 2; string sport = 3; repeated string player_ids = 4; }
